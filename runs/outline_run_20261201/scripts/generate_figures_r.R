@@ -867,6 +867,162 @@ figure_8 <- function() {
   }
 }
 
+figure_7_full <- function() {
+  function() {
+    cells <- read_csv_utf8(gzfile(file.path(
+      RESULTS, "singlecell_full_cells.csv.gz"
+    )), check.names = FALSE)
+    composition <- read_csv_utf8(file.path(
+      RESULTS, "singlecell_full_composition.csv"
+    ), check.names = FALSE)
+    tests <- read_csv_utf8(file.path(
+      RESULTS, "singlecell_full_NP_tests.csv"
+    ), check.names = FALSE)
+
+    cell_types <- sort(unique(cells$cell_type))
+    cell_colors <- c(
+      CB$blue, CB$orange, CB$teal, CB$red, CB$magenta, CB$cyan, CB$grey
+    )[seq_along(cell_types)]
+    names(cell_colors) <- cell_types
+
+    layout(matrix(c(1, 2, 3, 4), nrow = 2, byrow = TRUE))
+
+    par(mar = c(3.8, 4.2, 2.2, 1.0))
+    plot(cells$UMAP1, cells$UMAP2, type = "n", xlab = "UMAP 1",
+         ylab = "UMAP 2")
+    for (cell_type in cell_types) {
+      subset <- cells[cells$cell_type == cell_type, ]
+      points(subset$UMAP1, subset$UMAP2, pch = 16, cex = 0.25,
+             col = adjustcolor(cell_colors[cell_type], 0.65))
+    }
+    legend("topright", legend = cell_types, pch = 16,
+           col = unname(cell_colors), bty = "n", cex = 0.48,
+           text.col = CB$black)
+    mtext("A", side = 3, adj = -0.10, line = 0.5, font = 2, cex = 0.95)
+    mtext("Harmony-integrated cell states", side = 3, adj = 0, line = 0.5,
+          cex = 0.76)
+
+    par(mar = c(3.8, 4.2, 2.2, 1.0))
+    ordered <- order(cells$SOD2_normalized)
+    viridis <- colorRampPalette(c("#440154", "#365C8D", "#1FA187",
+                                 "#9FDA3A", "#FDE725"))(100)
+    vmax <- quantile(cells$SOD2_normalized, 0.99, na.rm = TRUE)
+    index <- pmax(1, pmin(100, round(cells$SOD2_normalized[ordered] / vmax * 99) + 1))
+    plot(cells$UMAP1[ordered], cells$UMAP2[ordered], type = "n",
+         xlab = "UMAP 1", ylab = "UMAP 2")
+    points(cells$UMAP1[ordered], cells$UMAP2[ordered], pch = 16,
+           cex = 0.27, col = viridis[index])
+    legend("topright", legend = "High SOD2", pch = 16,
+           col = viridis[100], bty = "n", text.col = CB$black, cex = 0.60)
+    mtext("B", side = 3, adj = -0.10, line = 0.5, font = 2, cex = 0.95)
+    mtext("SOD2 expression across cell states", side = 3, adj = 0, line = 0.5,
+          cex = 0.74)
+
+    par(mar = c(4.6, 4.8, 2.2, 1.0))
+    np_cells <- cells[cells$cell_type == "NP-like", ]
+    groups <- list(
+      M = np_cells$SOD2_normalized[np_cells$group == "M"],
+      S = np_cells$SOD2_normalized[np_cells$group == "S"]
+    )
+    plot(seq_along(groups), c(0, 0), type = "n", xlim = c(0.5, 2.5),
+         ylim = c(0, max(np_cells$SOD2_normalized, na.rm = TRUE) * 1.05),
+         xaxt = "n", xlab = "", ylab = "SOD2 log-normalized expression")
+    axis(1, at = 1:2, labels = c("M", "S"), cex.axis = 0.72)
+    violin_cols <- c(CB$blue, CB$red)
+    for (i in seq_along(groups)) {
+      values <- groups[[i]][is.finite(groups[[i]])]
+      density <- density(values, n = 80)
+      density$y <- density$y / max(density$y) * 0.38
+      polygon(c(i - density$y, rev(i + density$y)),
+              c(density$x, rev(density$x)),
+              col = adjustcolor(violin_cols[i], 0.55),
+              border = CB$black)
+      points(i, median(values), pch = 21, bg = CB$white, col = CB$black)
+    }
+    test_row <- tests[tests$feature == "SOD2_mean", ]
+    p_text <- if (nrow(test_row)) {
+      sprintf("P = %.3f", test_row$p[1])
+    } else {
+      "P unavailable"
+    }
+    text(1.5, max(np_cells$SOD2_normalized, na.rm = TRUE) * 0.98,
+         p_text, cex = 0.68, col = CB$black)
+    mtext("C", side = 3, adj = -0.10, line = 0.5, font = 2, cex = 0.95)
+    mtext("SOD2 in NP-like cells, M versus S", side = 3, adj = 0,
+          line = 0.5, cex = 0.74)
+
+    par(mar = c(4.2, 4.8, 2.2, 1.0))
+    matrix <- xtabs(fraction ~ sample + cell_type, data = composition)
+    matrix <- matrix[, colnames(matrix) %in% cell_types, drop = FALSE]
+    barplot(t(matrix), col = unname(cell_colors[colnames(matrix)]),
+            border = CB$white, ylim = c(0, 1.2), names.arg = rownames(matrix),
+            cex.names = 0.58, las = 2, ylab = "Cell fraction")
+    legend("top", legend = colnames(matrix), fill = unname(cell_colors[colnames(matrix)]),
+           border = NA, horiz = TRUE, bty = "n", cex = 0.42,
+           text.col = CB$black, inset = c(0, 0.01))
+    mtext("D", side = 3, adj = -0.10, line = 0.5, font = 2, cex = 0.95)
+    mtext("Cell-state composition by sample", side = 3, adj = 0, line = 0.5,
+          cex = 0.74)
+  }
+}
+
+figure_8_virtual <- function() {
+  function() {
+    perturbation <- read_csv_utf8(file.path(
+      RESULTS, "virtual_SOD2_program_perturbation.csv"
+    ), check.names = FALSE)
+    signature <- read_csv_utf8(file.path(
+      RESULTS, "virtual_SOD2_association_signature.csv"
+    ), check.names = FALSE)
+    candidates <- read_csv_utf8(file.path(
+      RESULTS, "virtual_candidate_drugs.csv"
+    ), check.names = FALSE)
+
+    layout(matrix(c(1, 2, 2, 3, 3, 3), nrow = 2, byrow = TRUE))
+
+    par(mar = c(5.0, 4.6, 2.2, 1.0))
+    plot(seq_len(nrow(perturbation)), perturbation$knockdown_delta, type = "n",
+         ylim = range(c(perturbation$knockdown_delta, perturbation$overexpression_delta)),
+         xaxt = "n", xlab = "", ylab = "Predicted score change")
+    abline(h = 0, col = CB$grey)
+    points(seq_len(nrow(perturbation)), perturbation$knockdown_delta,
+           pch = 21, bg = CB$blue, col = CB$black, cex = 1.2)
+    points(seq_len(nrow(perturbation)), perturbation$overexpression_delta,
+           pch = 21, bg = CB$red, col = CB$black, cex = 1.2)
+    axis(1, at = seq_len(nrow(perturbation)), labels = perturbation$program,
+         las = 2, cex.axis = 0.50)
+    legend("topright", legend = c("Virtual knockdown", "Virtual overexpression"),
+           pch = 21, pt.bg = c(CB$blue, CB$red), col = CB$black, bty = "n",
+           text.col = CB$black, cex = 0.60)
+    mtext("A", side = 3, adj = -0.10, line = 0.5, font = 2, cex = 0.95)
+    mtext("Program-level virtual perturbation", side = 3, adj = 0, line = 0.5,
+          cex = 0.72)
+
+    par(mar = c(3.8, 6.0, 2.2, 1.0))
+    positive <- head(signature[order(-signature$pooled_spearman_rho), ], 8)
+    negative <- head(signature[order(signature$pooled_spearman_rho), ], 8)
+    top <- rbind(positive, negative)
+    top <- top[order(top$pooled_spearman_rho), ]
+    barplot(top$pooled_spearman_rho, horiz = TRUE, names.arg = top$gene,
+            las = 1, col = ifelse(top$pooled_spearman_rho > 0, CB$orange, CB$blue),
+            border = CB$black, cex.names = 0.50, xlab = "Pooled correlation with SOD2")
+    abline(v = 0, col = CB$black)
+    mtext("B", side = 3, adj = -0.10, line = 0.5, font = 2, cex = 0.95)
+    mtext("Leading genes associated with SOD2 in NP-like cells",
+          side = 3, adj = 0, line = 0.5, cex = 0.68)
+
+    par(mar = c(4.8, 5.5, 2.2, 1.0))
+    candidates <- candidates[order(candidates$best_adjusted_p, decreasing = TRUE), ]
+    score <- -log10(pmax(candidates$best_adjusted_p, 1e-80))
+    barplot(score, horiz = TRUE, names.arg = candidates$compound, las = 1,
+            col = CB$teal, border = CB$black, cex.names = 0.58,
+            xlab = "-log10 adjusted enrichment P")
+    mtext("C", side = 3, adj = -0.10, line = 0.5, font = 2, cex = 0.95)
+    mtext("Exploratory L1000 drug reprioritization", side = 3, adj = 0,
+          line = 0.5, cex = 0.72)
+  }
+}
+
 save_figure(
   "Figure_01_study_workflow", 6.9, 4.37, figure_1(),
   "Study design and evidence audit"
@@ -892,11 +1048,15 @@ save_figure(
   "Exploratory LM22 immune infiltration"
 )
 save_figure(
-  "Figure_07_singlecell_localization", 6.9, 5.35, figure_7(),
-  "Targeted single-cell localization in GSE165722"
+  "Figure_07_singlecell_localization", 6.9, 5.35, figure_7_full(),
+  "Harmony-integrated single-cell landscape in GSE165722"
 )
 save_figure(
-  "Figure_08_MR_feasibility", 6.9, 4.37, figure_8(),
+  "Figure_08_virtual_perturbation", 6.9, 5.0, figure_8_virtual(),
+  "Exploratory virtual SOD2 perturbation and drug reprioritization"
+)
+save_figure(
+  "Supplementary_Figure_S1_MR_feasibility", 6.9, 4.37, figure_8(),
   "Conditional Mendelian randomization feasibility audit"
 )
 

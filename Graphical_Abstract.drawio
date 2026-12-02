@@ -1,0 +1,24 @@
+<mxfile host="Codex" modified="2026-12-02T00:00:00.000Z" agent="Codex" version="24.0.0">
+  <diagram id="graphical-abstract" name="Graphical abstract">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Cross-cohort testing reveals limited transportability of mitochondrial senescence signatures in IVDD" style="text;html=1;align=center;fontSize=20;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="120" y="30" width="1160" height="60" as="geometry" /></mxCell>
+        <mxCell id="discovery" value="Discovery&#xa;24 NP samples&#xa;18 donors&#xa;443 DEGs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#0077BB;strokeWidth=2;fontSize=13;" vertex="1" parent="1"><mxGeometry x="70" y="150" width="250" height="130" as="geometry" /></mxCell>
+        <mxCell id="nested" value="Donor-aware validation&#xa;Apparent AUC 0.969&#xa;Nested AUC 0.623&#xa;External AUC 0.444" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#EE7733;strokeWidth=2;fontSize=13;" vertex="1" parent="1"><mxGeometry x="400" y="150" width="260" height="130" as="geometry" /></mxCell>
+        <mxCell id="consistency" value="Cross-cohort consistency&#xa;Direction agreement 51.6%&#xa;Spearman ρ = 0.077" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#CC3311;strokeWidth=2;fontSize=13;" vertex="1" parent="1"><mxGeometry x="740" y="150" width="250" height="130" as="geometry" /></mxCell>
+        <mxCell id="single" value="Single-cell landscape&#xa;21,401 cells&#xa;18 clusters → 7 states&#xa;NP SOD2 P=0.057" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#EE3377;strokeWidth=2;fontSize=13;" vertex="1" parent="1"><mxGeometry x="1070" y="150" width="250" height="130" as="geometry" /></mxCell>
+        <mxCell id="virtual" value="Virtual SOD2 perturbation&#xa;Redox and catabolic programs&#xa;Exploratory overexpression rescue" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#009988;strokeWidth=2;fontSize=13;" vertex="1" parent="1"><mxGeometry x="210" y="420" width="300" height="120" as="geometry" /></mxCell>
+        <mxCell id="drugs" value="L1000 reprioritization&#xa;Quercetin · resveratrol&#xa;Metformin · curcumin" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#D6B656;strokeWidth=2;fontSize=13;" vertex="1" parent="1"><mxGeometry x="590" y="420" width="260" height="120" as="geometry" /></mxCell>
+        <mxCell id="outcome" value="Conclusion&#xa;The multigene signature is not transportable&#xa;SOD2-centered redox hypotheses require experimental validation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#555555;strokeWidth=3;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="930" y="405" width="390" height="150" as="geometry" /></mxCell>
+        <mxCell id="edge1" edge="1" parent="1" source="discovery" target="nested" style="endArrow=block;strokeColor=#555555;strokeWidth=2;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="edge2" edge="1" parent="1" source="nested" target="consistency" style="endArrow=block;strokeColor=#555555;strokeWidth=2;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="edge3" edge="1" parent="1" source="consistency" target="single" style="endArrow=block;strokeColor=#555555;strokeWidth=2;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="edge4" edge="1" parent="1" source="single" target="virtual" style="endArrow=block;strokeColor=#555555;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="edge5" edge="1" parent="1" source="virtual" target="drugs" style="endArrow=block;strokeColor=#555555;strokeWidth=2;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="edge6" edge="1" parent="1" source="drugs" target="outcome" style="endArrow=block;strokeColor=#555555;strokeWidth=2;"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

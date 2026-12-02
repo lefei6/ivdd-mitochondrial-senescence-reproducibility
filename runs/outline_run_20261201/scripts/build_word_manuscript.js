@@ -333,17 +333,23 @@ function tableParagraphs(number) {
 const figureAnchors = new Map([
   ["### 2.2 Gene-set construction", ["table:1", "figure:1"]],
   [
-    "### 3.3 Internal performance was not preserved under donor-aware validation",
+    "### 3.2 Only SOD2 met the primary differential-expression threshold",
     ["table:2", "figure:2", "figure:3"],
   ],
-  ["### 3.4 Cross-cohort effect directions were inconsistent", ["figure:4", "table:3"]],
-  ["### 3.5 Functional enrichment was limited and direction-dependent", ["figure:5"]],
   [
-    "### 3.7 Single-cell data did not localize a stable M/S difference to NP cells",
+    "### 3.3 Internal performance was not preserved under donor-aware validation",
+    ["figure:4", "table:3"],
+  ],
+  ["### 3.4 Cross-cohort effect directions were inconsistent", ["figure:5"]],
+  [
+    "### 3.6 Immune-cell estimates did not survive multiple-testing correction",
     ["figure:6"],
   ],
-  ["### 3.8 eQTLGen models were present but insufficient for formal MR", ["figure:7", "table:4"]],
-  ["## 4. Discussion", ["figure:8"]],
+  [
+    "### 3.7 Single-cell data did not localize a stable M/S difference to NP cells",
+    ["figure:7", "table:4"],
+  ],
+  ["### 3.8 Virtual SOD2 perturbation prioritized redox and matrix programs", ["figure:8"]],
 ]);
 
 const children = [];
@@ -408,16 +414,6 @@ while (i < lines.length) {
     continue;
   }
 
-  if (figureAnchors.has(line.trim())) {
-    for (const item of figureAnchors.get(line.trim())) {
-      if (item.startsWith("figure:")) {
-        children.push(...figureParagraphs(Number(item.split(":")[1])));
-      } else if (item.startsWith("table:")) {
-        children.push(...tableParagraphs(Number(item.split(":")[1])));
-      }
-    }
-  }
-
   if (!line.trim()) {
     i += 1;
     continue;
@@ -428,11 +424,29 @@ while (i < lines.length) {
   }
   if (line.startsWith("## ")) {
     children.push(heading1(line.slice(3).trim()));
+    if (figureAnchors.has(line.trim())) {
+      for (const item of figureAnchors.get(line.trim())) {
+        if (item.startsWith("figure:")) {
+          children.push(...figureParagraphs(Number(item.split(":")[1])));
+        } else if (item.startsWith("table:")) {
+          children.push(...tableParagraphs(Number(item.split(":")[1])));
+        }
+      }
+    }
     i += 1;
     continue;
   }
   if (line.startsWith("### ")) {
     children.push(heading2(line.slice(4).trim()));
+    if (figureAnchors.has(line.trim())) {
+      for (const item of figureAnchors.get(line.trim())) {
+        if (item.startsWith("figure:")) {
+          children.push(...figureParagraphs(Number(item.split(":")[1])));
+        } else if (item.startsWith("table:")) {
+          children.push(...tableParagraphs(Number(item.split(":")[1])));
+        }
+      }
+    }
     i += 1;
     continue;
   }

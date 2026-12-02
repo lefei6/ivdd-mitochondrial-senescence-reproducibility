@@ -1,0 +1,8 @@
+﻿compound,representative_term,best_adjusted_p,library
+Hydrocortisone,hydrocortisone DB00741 human GSE7890 sample 2751,9.715681066389684e-72,Drug_Perturbations_from_GEO_down
+NVP-TNKS656,NVP-TNKS656 (tankyrase inhibitor) 71227201 human GSE55624 sample 3247,5.519301271366543e-31,Drug_Perturbations_from_GEO_up
+Quercetin,quercetin 5280343 human GSE7259 sample 3416,6.342943117609261e-23,Drug_Perturbations_from_GEO_up
+Resveratrol,resveratrol DB02709 human GSE25412 sample 3501,7.046141374372965e-20,Drug_Perturbations_from_GEO_up
+Dexamethasone,dexamethasone DB01234 human GSE34313 sample 2714,1.3840838560913705e-19,Drug_Perturbations_from_GEO_down
+Metformin,metformin DB00331 human GSE33612 sample 2483,7.969968824992786e-14,Drug_Perturbations_from_GEO_down
+Curcumin,Curcumin CID 969516 human GSE10896 sample 3259,1.2794339948587315e-10,Drug_Perturbations_from_GEO_down
