@@ -1,0 +1,11 @@
+﻿gsm,sample_title,group,condition,dataset
+GSM1354764,Nucleus pulposus_control_1,Low(I),Control,GSE56081
+GSM1354765,Nucleus pulposus_control_2,Low(I),Control,GSE56081
+GSM1354766,Nucleus pulposus_control_3,Low(I),Control,GSE56081
+GSM1354767,Nucleus pulposus_control_4,Low(I),Control,GSE56081
+GSM1354768,Nucleus pulposus_control_5,Low(I),Control,GSE56081
+GSM1354769,Nucleus pulposus_degenerated_1,High(III-V),Degenerated,GSE56081
+GSM1354770,Nucleus pulposus_degenerated_2,High(III-V),Degenerated,GSE56081
+GSM1354771,Nucleus pulposus_degenerated_3,High(III-V),Degenerated,GSE56081
+GSM1354772,Nucleus pulposus_degenerated_4,High(III-V),Degenerated,GSE56081
+GSM1354773,Nucleus pulposus_degenerated_5,High(III-V),Degenerated,GSE56081

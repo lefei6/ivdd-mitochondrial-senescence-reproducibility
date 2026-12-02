@@ -1,0 +1,10 @@
+﻿gene_set,n_input_genes,library,n_significant_terms,top_term,top_adjusted_p
+all_DEGs,443,GO_Biological_Process_2025,0,,
+all_DEGs,443,KEGG_2021_Human,0,,
+all_DEGs,443,Reactome_2022,0,,
+up_DEGs,192,GO_Biological_Process_2025,21,Prostaglandin Metabolic Process (GO:0006693),0.013765893126171581
+up_DEGs,192,KEGG_2021_Human,0,,
+up_DEGs,192,Reactome_2022,2,Synthesis Of Prostaglandins (PG) And Thromboxanes (TX) R-HSA-2162123,0.005543856949463103
+down_DEGs,251,GO_Biological_Process_2025,5,Response to Cadmium Ion (GO:0046686),0.01577606761260157
+down_DEGs,251,KEGG_2021_Human,0,,
+down_DEGs,251,Reactome_2022,2,Metallothioneins Bind Metals R-HSA-5661231,0.00414645943049262

@@ -1,0 +1,2 @@
+﻿features,grouped_cv_observed_AUC,permutation_iterations,permutation_null_mean_AUC,permutation_null_q95_AUC,permutation_p,leave_one_donor_out_AUC
+14,0.97,200,0.49855,0.7870833333333332,0.004975124378109453,0.9375

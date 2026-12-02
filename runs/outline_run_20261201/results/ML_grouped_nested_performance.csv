@@ -1,0 +1,2 @@
+﻿method,repeats,n_folds,auc_mean,auc_ci_low,auc_ci_high,external_AUC,final_features
+donor-grouped nested repeated 5-fold,20,100,0.6233333333333333,0.0,1.0,0.4444444444444445,"ACLY,ADCK5,APEX1,ARG2,BCL2L1,DHRS2,FXN,GPX4,NBR1,NUDT5,POLG,PYCR1,RECQL4,SOD2"

@@ -1,0 +1,7 @@
+common_features	62
+lasso_C	1.0
+lasso_top10	['DHRS2', 'APEX1', 'PYCR1', 'NBR1', 'PRODH', 'PNPT1', 'ARG2', 'SOD2', 'UCP3', 'NSUN2']
+random_forest_top10	['GPX4', 'SOD2', 'UCP3', 'FXN', 'ARG2', 'PYCR1', 'DHRS2', 'NBR1', 'RECQL4', 'NUDT5']
+svm_rfe	['ADCK5', 'APEX1', 'ARG2', 'COQ7', 'DHRS2', 'FASTK', 'FDPS', 'GPX4', 'MCL1', 'NBR1', 'NSUN2', 'OGG1', 'PHB2', 'PNPT1', 'PRODH', 'PYCR1', 'SIRT3', 'SOD2', 'UCP2', 'UCP3']
+three_algorithm_intersection	['ARG2', 'DHRS2', 'NBR1', 'PYCR1', 'SOD2', 'UCP3']
+consensus_used	['ARG2', 'DHRS2', 'NBR1', 'PYCR1', 'SOD2', 'UCP3']
