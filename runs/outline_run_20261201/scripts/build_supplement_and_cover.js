@@ -169,6 +169,27 @@ const supplementChildren = [
     "Supplementary Figure S1. Conditional Mendelian randomization feasibility audit. Formal MR was not performed because complete SNP-level instruments were unavailable.",
     { after: 100, size: 20 },
   ),
+  new Paragraph({
+    pageBreakBefore: true,
+    alignment: AlignmentType.CENTER,
+    spacing: { before: 0, after: 100 },
+    children: [new TextRun({ text: "Supplementary Figure S2", font: FONT, size: 26, bold: true })],
+  }),
+  new Paragraph({
+    alignment: AlignmentType.CENTER,
+    spacing: { before: 0, after: 100 },
+    children: [
+      new ImageRun({
+        data: fs.readFileSync(path.join(ROOT, "figures", "png", "Supplementary_Figure_S2_MTHFD2_pipeline.png")),
+        type: "png",
+        transformation: { width: 624, height: 506 },
+      }),
+    ],
+  }),
+  text(
+    "Supplementary Figure S2. MTHFD2 multi-cohort and exploratory mechanistic analysis. MTHFD2 was not differentially expressed in the two assessable NP cohorts. Single-cell, virtual perturbation, and ligand-receptor analyses were exploratory. Molecular docking and molecular dynamics were not interpreted as evidence because no experimentally validated compound-target pair was established.",
+    { after: 100, size: 20 },
+  ),
 ];
 
 const supplement = new Document({

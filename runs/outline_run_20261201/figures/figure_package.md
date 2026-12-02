@@ -13,6 +13,7 @@ All final figures are generated with R 4.6.2 as editable SVG files, 300 DPI PNG 
 | 7 | `png/Figure_07_singlecell_localization.png` | `pdf/Figure_07_singlecell_localization.pdf` | Harmony-integrated GSE165722 single-cell table |
 | 8 | `png/Figure_08_virtual_perturbation.png` | `pdf/Figure_08_virtual_perturbation.pdf` | SOD2 association, virtual perturbation, and L1000 results |
 | S1 | `png/Supplementary_Figure_S1_MR_feasibility.png` | `pdf/Supplementary_Figure_S1_MR_feasibility.pdf` | eQTLGen RDat audit |
+| S2 | `png/Supplementary_Figure_S2_MTHFD2_pipeline.png` | `pdf/Supplementary_Figure_S2_MTHFD2_pipeline.pdf` | MTHFD2 multi-cohort validation, virtual perturbation, and communication analysis |
 
 ## Rendering
 
