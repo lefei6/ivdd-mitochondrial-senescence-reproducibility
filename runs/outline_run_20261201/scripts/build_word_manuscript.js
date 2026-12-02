@@ -132,10 +132,11 @@ function captionParagraph(label, text) {
   });
 }
 
-function tableParagraph(text, bold = false, align = AlignmentType.LEFT) {
+function tableParagraph(text, bold = false, align = AlignmentType.LEFT, keepNext = false) {
   return new Paragraph({
     alignment: align,
     spacing: { before: 0, after: 0, line: 240 },
+    keepNext,
     children: [
       new TextRun({
         text: cleanInline(text),
@@ -187,6 +188,7 @@ function tableFromRows(rows) {
                   value,
                   rowIndex === 0,
                   columnIndex === 0 ? AlignmentType.LEFT : AlignmentType.CENTER,
+                  rowIndex < rows.length - 1,
                 ),
               ],
             });
@@ -301,13 +303,7 @@ function figureParagraphs(number) {
   return [
     new Paragraph({
       alignment: AlignmentType.CENTER,
-      spacing: { before: 0, after: 100 },
-      keepNext: true,
-      children: [new PageBreak()],
-    }),
-    new Paragraph({
-      alignment: AlignmentType.CENTER,
-      spacing: { before: 80, after: 80 },
+      spacing: { before: 180, after: 80 },
       keepNext: true,
       children: [
         new ImageRun({

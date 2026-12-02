@@ -11,5 +11,6 @@
 - First-appearance order: 1 through 49
 - Discussion citations: 17 distinct works, including the required 15 references first cited in Discussion
 - Repeated references: 16 and 22 only, retained for direct comparison with prior signatures
+- Reference 22 author metadata corrected against DOI content negotiation to the verified single author, Liu L.
 
-The machine-readable DOI verification record is `work/doi_resolution_audit.csv`.
+The machine-readable DOI verification record is `evidence/doi_resolution_audit.csv`.
