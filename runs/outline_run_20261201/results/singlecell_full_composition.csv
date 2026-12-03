@@ -4,7 +4,7 @@ Sample1,M,Macrophage,150,0.03769791404875597
 Sample1,M,Myeloid-like,3226,0.810756471475245
 Sample1,M,NP-like,358,0.08997235486303092
 Sample1,M,Plasma cell,5,0.0012565971349585323
-Sample1,M,Proliferating/erythroid,19,0.004775069112842423
+Sample1,M,Proliferating erythroid-like,19,0.004775069112842423
 Sample1,M,T cell,46,0.011560693641618497
 Sample2,M,Fibroblast-like,72,0.019391327767304067
 Sample2,M,Macrophage,561,0.15109076218691087
@@ -17,21 +17,21 @@ Sample3,M,Macrophage,20,0.018148820326678767
 Sample3,M,Myeloid-like,786,0.7132486388384754
 Sample3,M,NP-like,147,0.13339382940108893
 Sample3,M,Plasma cell,5,0.004537205081669692
-Sample3,M,Proliferating/erythroid,3,0.0027223230490018148
+Sample3,M,Proliferating erythroid-like,3,0.0027223230490018148
 Sample3,M,T cell,91,0.08257713248638839
 Sample4,M,Fibroblast-like,54,0.032667876588021776
 Sample4,M,Macrophage,15,0.009074410163339383
 Sample4,M,Myeloid-like,1391,0.8415003024803388
 Sample4,M,NP-like,100,0.060496067755595885
 Sample4,M,Plasma cell,4,0.0024198427102238356
-Sample4,M,Proliferating/erythroid,13,0.007864488808227465
+Sample4,M,Proliferating erythroid-like,13,0.007864488808227465
 Sample4,M,T cell,76,0.04597701149425287
 Sample5,S,Fibroblast-like,25,0.008686587908269632
 Sample5,S,Macrophage,671,0.2331480194579569
 Sample5,S,Myeloid-like,1876,0.6518415566365532
 Sample5,S,NP-like,275,0.09555246699096595
 Sample5,S,Plasma cell,9,0.0031271716469770676
-Sample5,S,Proliferating/erythroid,2,0.0006949270326615705
+Sample5,S,Proliferating erythroid-like,2,0.0006949270326615705
 Sample5,S,T cell,20,0.006949270326615705
 Sample6,S,Fibroblast-like,80,0.021169621593014026
 Sample6,S,Macrophage,517,0.13680867954485312
@@ -44,12 +44,12 @@ Sample7,S,Macrophage,334,0.10033042955842596
 Sample7,S,Myeloid-like,1410,0.4235506158005407
 Sample7,S,NP-like,1444,0.4337638930609793
 Sample7,S,Plasma cell,32,0.009612496245118654
-Sample7,S,Proliferating/erythroid,6,0.0018023430459597476
+Sample7,S,Proliferating erythroid-like,6,0.0018023430459597476
 Sample7,S,T cell,33,0.009912886752778613
 Sample8,S,Fibroblast-like,63,0.06508264462809918
 Sample8,S,Macrophage,62,0.0640495867768595
 Sample8,S,Myeloid-like,627,0.6477272727272727
 Sample8,S,NP-like,172,0.17768595041322313
 Sample8,S,Plasma cell,24,0.024793388429752067
-Sample8,S,Proliferating/erythroid,4,0.004132231404958678
+Sample8,S,Proliferating erythroid-like,4,0.004132231404958678
 Sample8,S,T cell,16,0.01652892561983471

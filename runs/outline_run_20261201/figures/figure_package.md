@@ -18,7 +18,7 @@ All final figures are generated with R 4.6.2 as editable SVG files, 300 DPI PNG 
 ## Rendering
 
 - Script: `scripts/generate_figures_r.R`
-- Script SHA-256: `85fa93a28bd24fb129445b9a2a2011be66a2aff9b90d9d0945a85a30890c5b35`
+- Script SHA-256: `c75ef9419cffbf865607f0cd67d7c56e1a8b0c0f32516f365862abfec7a389bf`
 - Runtime: R 4.6.2 (`C:/CodexR`), native base graphics
 - SVG renderer: R `svglite`, editable text elements and vector geometry
 - PNG renderer: R `png()`, 2,070 px nominal width at 300 DPI
@@ -32,45 +32,46 @@ All final figures are generated with R 4.6.2 as editable SVG files, 300 DPI PNG 
 figure_table_trace:
   - artifact_id: fig-1
     source_data: {dataset_id: run_manifest, file: reports/00_experiment_plan.md}
-    transformation: {script: scripts/generate_figures_r.R, hash: 85fa93a28bd24fb129445b9a2a2011be66a2aff9b90d9d0945a85a30890c5b35}
+    transformation: {script: scripts/generate_figures_r.R, hash: c75ef9419cffbf865607f0cd67d7c56e1a8b0c0f32516f365862abfec7a389bf}
     caption_claim: Data sources and final analysis roles
     limitations: ["Schematic; no statistical estimate"]
   - artifact_id: fig-2
     source_data: {dataset_id: GSE70362, file: results/GSE70362_NP_all_DEGs.csv}
-    transformation: {script: scripts/generate_figures_r.R, hash: 85fa93a28bd24fb129445b9a2a2011be66a2aff9b90d9d0945a85a30890c5b35}
+    transformation: {script: scripts/generate_figures_r.R, hash: c75ef9419cffbf865607f0cd67d7c56e1a8b0c0f32516f365862abfec7a389bf}
     caption_claim: Bulk expression heterogeneity and differential landscape
     limitations: ["Volcano uses a deterministic subsample of non-significant points"]
   - artifact_id: fig-3
     source_data: {dataset_id: GSE70362_and_gene_sets, file: results/enrichment_summary.csv}
-    transformation: {script: scripts/generate_figures_r.R, hash: 85fa93a28bd24fb129445b9a2a2011be66a2aff9b90d9d0945a85a30890c5b35}
+    transformation: {script: scripts/generate_figures_r.R, hash: c75ef9419cffbf865607f0cd67d7c56e1a8b0c0f32516f365862abfec7a389bf}
     caption_claim: Candidate overlap and functional context
     limitations: ["KEGG panel displays nominal terms only because none survived FDR"]
   - artifact_id: fig-4
     source_data: {dataset_id: GSE70362, file: results/ML_feature_selection.csv}
-    transformation: {script: scripts/generate_figures_r.R, hash: 85fa93a28bd24fb129445b9a2a2011be66a2aff9b90d9d0945a85a30890c5b35}
+    transformation: {script: scripts/generate_figures_r.R, hash: c75ef9419cffbf865607f0cd67d7c56e1a8b0c0f32516f365862abfec7a389bf}
     caption_claim: Feature selection and instability of classification
     limitations: ["ROC curves are shown for illustration and are not the primary grouped nested estimate"]
   - artifact_id: fig-5
     source_data: {dataset_id: GSE186542, file: results/ML_sample_scores.csv}
-    transformation: {script: scripts/generate_figures_r.R, hash: 85fa93a28bd24fb129445b9a2a2011be66a2aff9b90d9d0945a85a30890c5b35}
+    transformation: {script: scripts/generate_figures_r.R, hash: c75ef9419cffbf865607f0cd67d7c56e1a8b0c0f32516f365862abfec7a389bf}
     caption_claim: External discrimination is below chance
     limitations: ["Three samples per group", "Calibration is exploratory"]
   - artifact_id: fig-6
     source_data: {dataset_id: GSE70362_LM22, file: results/immune_NNLS_fractions.csv}
-    transformation: {script: scripts/generate_figures_r.R, hash: 85fa93a28bd24fb129445b9a2a2011be66a2aff9b90d9d0945a85a30890c5b35}
+    transformation: {script: scripts/generate_figures_r.R, hash: c75ef9419cffbf865607f0cd67d7c56e1a8b0c0f32516f365862abfec7a389bf}
     caption_claim: Exploratory immune composition and SOD2 correlations
     limitations: ["NNLS is not standard CIBERSORT", "No immune difference survived FDR"]
   - artifact_id: fig-7
     source_data: {dataset_id: GSE165722, file: results/singlecell_targeted_cells.csv.gz}
-    transformation: {script: scripts/generate_figures_r.R, hash: 85fa93a28bd24fb129445b9a2a2011be66a2aff9b90d9d0945a85a30890c5b35}
+    transformation: {script: scripts/generate_figures_r.R, hash: c75ef9419cffbf865607f0cd67d7c56e1a8b0c0f32516f365862abfec7a389bf}
     caption_claim: SOD2 localization across marker-defined cell states
     limitations: ["PCA rather than UMAP", "Marker-based categories rather than full clustering", "Four samples per group"]
   - artifact_id: fig-8
     source_data: {dataset_id: eQTLGen, file: results/eqtlgen_rdat_summary.csv}
-    transformation: {script: scripts/generate_figures_r.R, hash: 85fa93a28bd24fb129445b9a2a2011be66a2aff9b90d9d0945a85a30890c5b35}
+    transformation: {script: scripts/generate_figures_r.R, hash: c75ef9419cffbf865607f0cd67d7c56e1a8b0c0f32516f365862abfec7a389bf}
     caption_claim: Formal MR is not executable with available files
     limitations: ["Derived model presence does not establish valid instruments", "Top-SNP values were censored at 50 for display"]
 ```
+
 
 
 

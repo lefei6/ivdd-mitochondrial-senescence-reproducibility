@@ -131,7 +131,7 @@
 <line x1='320.11' y1='77.05' x2='314.14' y2='77.05' style='stroke-width: 0.75;' />
 <line x1='320.11' y1='63.98' x2='314.14' y2='63.98' style='stroke-width: 0.75;' />
 <text x='313.54' y='144.25' text-anchor='end' style='font-size: 5.18px; font-family: "Arial";' textLength='28.75px' lengthAdjust='spacingAndGlyphs'>Macrophage</text>
-<text x='313.54' y='131.18' text-anchor='end' style='font-size: 5.18px; font-family: "Arial";' textLength='49.17px' lengthAdjust='spacingAndGlyphs'>Proliferating/erythroid</text>
+<text x='313.54' y='131.18' text-anchor='end' style='font-size: 5.18px; font-family: "Arial";' textLength='58.67px' lengthAdjust='spacingAndGlyphs'>Proliferating erythroid-like</text>
 <text x='313.54' y='118.11' text-anchor='end' style='font-size: 5.18px; font-family: "Arial";' textLength='16.69px' lengthAdjust='spacingAndGlyphs'>NP-like</text>
 <text x='313.54' y='105.04' text-anchor='end' style='font-size: 5.18px; font-family: "Arial";' textLength='27.34px' lengthAdjust='spacingAndGlyphs'>Myeloid-like</text>
 <text x='313.54' y='91.97' text-anchor='end' style='font-size: 5.18px; font-family: "Arial";' textLength='12.28px' lengthAdjust='spacingAndGlyphs'>T cell</text>

@@ -1064,5 +1064,5 @@ writeLines(
   capture.output(sessionInfo()),
   file.path(ROOT, "figures", "r_session_info.txt")
 )
-cat("Generated 8 R-native figures in SVG, PNG, and PDF formats.\n")
+cat("Generated 9 R-native figures in SVG, PNG, and PDF formats.\n")
 

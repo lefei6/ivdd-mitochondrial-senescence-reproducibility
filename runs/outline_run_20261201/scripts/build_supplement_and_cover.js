@@ -187,7 +187,7 @@ const supplementChildren = [
     ],
   }),
   text(
-    "Supplementary Figure S2. MTHFD2 multi-cohort and exploratory mechanistic analysis. MTHFD2 was not differentially expressed in the two assessable NP cohorts. Single-cell, virtual perturbation, and ligand-receptor analyses were exploratory. Molecular docking and molecular dynamics were not interpreted as evidence because no experimentally validated compound-target pair was established.",
+    "Supplementary Figure S2. MTHFD2 multi-cohort and exploratory mechanistic analysis. MTHFD2 was not differentially expressed in the two assessable NP cohorts; GSE56081 was unavailable because its reduced matrix did not contain MTHFD2. Single-cell, virtual perturbation, and ligand-receptor analyses were exploratory. Molecular docking and molecular dynamics were not interpreted as evidence because no experimentally validated compound-target pair was established.",
     { after: 100, size: 20 },
   ),
 ];
