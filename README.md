@@ -13,13 +13,14 @@ This repository contains the analysis code, aggregate result tables, citation au
 - scTenifoldKnk knockout of MTHFD2 or SOD2 produced only three FDR-significant genes per run; FN1 and CTGF were shared downstream, consistent with shared network sensitivity rather than target-specific causality.
 - NP-like/fibroblast-like-to-myeloid ligand–receptor comparisons were not significant.
 - CMap retained quercetin, resveratrol, metformin, and curcumin as exploratory compounds.
-- Docking against 5TC4 was provisional: native-ligand redocking produced a 2.32 Å heavy-atom RMSD, failing the <2 Å criterion, and NAD was omitted.
+- Cofactor-complete docking against 7EHJ included NAD and passed J49 native-ligand redocking (heavy-atom RMSD 1.89 Å, <2 Å). The 5TC4 run without NAD failed validation and is retained as a sensitivity analysis.
 - Formal Mendelian randomization was not performed because complete SNP-level instruments were unavailable.
 
 ## Repository contents
 
 - `runs/outline_run_20261201/scripts/`: Python analysis code and native R figure-generation code.
 - `runs/outline_run_20261201/results/`: derived gene sets, differential-expression tables, model outputs, consistency analyses, immune estimates, and single-cell summaries.
+- `runs/outline_run_20261201/results/MTHFD2_short_MD_protocol.md`: prespecified short-MD protocol; no MD trajectory is reported.
 - `runs/outline_run_20261201/figures/`: final editable SVG files, 300 dpi PNG files, PDF files, manifests, and the R session record.
 - `runs/outline_run_20261201/reports/`: experiment plan and concise result report.
 - `Figure_01_study_workflow.svg` through `Figure_09_network_docking_validation.svg`: top-level copies of the editable publication figures.
@@ -63,6 +64,8 @@ python scripts/singlecell_sensitivity.py
 python scripts/singlecell_grade_trends.py
 Rscript scripts/run_sctenifold_knockout.R
 Rscript scripts/generate_figure9.R
+powershell -ExecutionPolicy Bypass -File scripts/run_7ehj_docking.ps1
+python scripts/summarize_7ehj_scores.py
 python scripts/check_eqtlgen_availability.py
 python scripts/inspect_eqtlgen_rdat.py
 python scripts/validate_redocking_rmsd.py
@@ -77,10 +80,10 @@ Rscript scripts/generate_figures_r.R
 The R script writes editable SVG, 300 dpi PNG, and vector PDF files.
 
 The scTenifoldKnk workflow requires R and the `scTenifoldKnk` package. The
-docking audit records the receptor preparation, grid, scores, and failed
-native-ligand redocking check. Short molecular dynamics is not reported
-because a cofactor-complete receptor and an independently validated ligand
-topology were not available.
+7EHJ docking audit records the NAD-complete receptor preparation, grid,
+scores, and passing native-ligand redocking check. The 5TC4 run is retained
+as a failed sensitivity analysis. Short molecular dynamics is not reported
+because an independently validated ligand topology was not available.
 
 ## Interpretation
 

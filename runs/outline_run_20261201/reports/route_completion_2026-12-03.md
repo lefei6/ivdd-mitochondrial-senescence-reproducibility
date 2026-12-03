@@ -1,5 +1,16 @@
 # Route completion audit
 
+## Closure status
+
+- Reproducibility question: closed as a negative audit.
+- Single-cell network and CMap: completed as exploratory analyses.
+- Docking: pose-validation loop closed with cofactor-complete 7EHJ
+  (J49 redocking RMSD 1.89 Angstrom).
+- Short MD: not closed; ligand topology and force-field preparation remain
+  unavailable.
+- Real cell, animal, and human NP tissue validation: not closed; no
+  experimental data were generated or fabricated.
+
 ## Completed computational steps
 
 1. **Cross-cohort reproducibility**
@@ -34,18 +45,21 @@
      SOD2 drugs.
 
 6. **Docking audit**
-   - 5TC4 chain A was used without NAD.
-   - Provisional scores: curcumin -8.081, quercetin -7.564, resveratrol
-     -7.113, metformin -4.249, native L34 -9.313 kcal/mol.
-   - Native L34 redocking gave a 2.32 Å heavy-atom RMSD and failed the
+   - 7EHJ chain A was used with NAD.
+   - Post-validation scores: quercetin -8.902, curcumin -8.778,
+     resveratrol -8.477, metformin -4.501, native J49 -9.279 kcal/mol.
+   - Native J49 redocking gave a 1.89 Å heavy-atom RMSD and passed the
      prespecified <2 Å criterion.
-   - Docking remains provisional and is not presented as evidence of
-     target engagement.
+   - A 5TC4 run without NAD remained a failed sensitivity analysis
+     (L34 RMSD 2.32 Å).
+   - Docking remains exploratory evidence of pose ranking only, not target
+     engagement.
 
 ## Explicitly not completed
 
 - No validated cofactor-complete receptor preparation.
-- No short explicit-solvent molecular-dynamics trajectory.
+- No short explicit-solvent molecular-dynamics trajectory; ligand topology
+  parameterization remained unavailable.
 - No experimental cell, animal, or human NP tissue results.
 
 The experimental plan is provided separately as
@@ -64,6 +78,9 @@ completed laboratory evidence.
 - `results/scTenifoldKnk_MTHFD2_diffRegulation.csv`
 - `results/scTenifoldKnk_SOD2_diffRegulation.csv`
 - `results/MTHFD2_docking_scores.csv`
+- `results/MTHFD2_docking_7EHJ_scores.csv`
 - `results/MTHFD2_docking_validation.csv`
 - `results/MTHFD2_docking_protocol.md`
+- `scripts/prepare_7ehj_receptor.py`
+- `scripts/run_7ehj_docking.ps1`
 

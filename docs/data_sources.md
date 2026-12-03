@@ -14,6 +14,8 @@
 | LM22 | CIBERSORT signature matrix | Exploratory immune deconvolution |
 | eQTLGen-derived models | DOI 10.5281/zenodo.7068381 source record | Genetic model feasibility audit |
 | FinnGen release 13 | Endpoint `M13_INTERVERTEB` | Outcome resource for MR feasibility audit |
+| PDB 5TC4 | Human MTHFD2 structure | Docking sensitivity run without NAD; failed native-ligand validation |
+| PDB 7EHJ | Human MTHFD2 with NAD and J49 | Cofactor-complete docking and native-ligand redocking validation |
 
 The raw source files are not included in this repository. Processed aggregate tables and the code needed to recreate them are included where permitted by the source-data terms.
 

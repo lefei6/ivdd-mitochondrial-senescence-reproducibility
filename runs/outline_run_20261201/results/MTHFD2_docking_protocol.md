@@ -1,6 +1,38 @@
 # MTHFD2 molecular docking audit
 
-## Target preparation
+The exploratory 5TC4 run was superseded by a cofactor-complete 7EHJ run.
+Both are retained below so that the failed and passing validation checks
+remain auditable.
+
+## 7EHJ primary docking and validation
+
+The human MTHFD2 structure 7EHJ contains chain A, NAD, and native ligand J49.
+Chain A was retained with NAD and without waters or phosphate. The J49
+crystal pose was used only as the redocking reference and was removed from
+the receptor. Protein preparation and atom typing used Meeko. The grid was
+centered at X=-53.783, Y=29.115, Z=19.604 Angstrom with dimensions
+24 x 24 x 24 Angstrom.
+
+J49 was redocked with AutoDock Vina 1.2.7 at exhaustiveness 32. The
+heavy-atom RMSD after bond-aware graph mapping and rigid-body alignment was
+1.8886 Angstrom, which passed the prespecified <2 Angstrom criterion. The
+primary receptor therefore includes NAD and has a passing native-ligand
+redocking check.
+
+The post-validation Vina scores were:
+
+| Compound | Vina score (kcal/mol) |
+|---|---:|
+| J49 | -9.279 |
+| Quercetin | -8.902 |
+| Curcumin | -8.778 |
+| Resveratrol | -8.477 |
+| Metformin | -4.501 |
+
+These scores are still docking rankings, not measured binding affinities,
+cellular target engagement, or evidence of efficacy.
+
+## 5TC4 sensitivity docking
 
 The exploratory docking run used the human MTHFD2 crystal structure 5TC4.
 Chain A was retained. The NAD cofactor was omitted from the receptor because
@@ -28,10 +60,10 @@ criterion.
 
 ## Interpretation
 
-The compound scores are provisional. They are not evidence of MTHFD2
-target engagement, selectivity, cellular activity, or therapeutic efficacy.
-The failed redocking check and the omission of NAD limit structural
-interpretation. A subsequent study should use a cofactor-complete receptor,
-an independently validated ligand parameterization, and repeated redocking
-with explicit RMSD reporting before docking is described as validated.
+The 7EHJ run satisfies the docking-validation check, whereas the 5TC4 run
+does not. Neither run establishes target engagement, selectivity, cellular
+activity, or therapeutic efficacy. Short molecular dynamics is still
+required to assess complex stability. The docking outputs should be
+reported with the receptor identifier, cofactor treatment, grid, and
+redocking RMSD.
 

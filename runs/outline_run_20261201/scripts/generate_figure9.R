@@ -30,7 +30,7 @@ read_result <- function(name) {
 draw_figure <- function() {
   mthfd2 <- read_result("scTenifoldKnk_MTHFD2_diffRegulation.csv")
   sod2 <- read_result("scTenifoldKnk_SOD2_diffRegulation.csv")
-  docking <- read_result("MTHFD2_docking_scores.csv")
+  docking <- read_result("MTHFD2_docking_7EHJ_scores.csv")
 
   sig_m <- mthfd2[mthfd2$p.adj < 0.05, c("gene", "distance", "direction")]
   sig_s <- sod2[sod2$p.adj < 0.05, c("gene", "distance", "direction")]
@@ -113,7 +113,8 @@ draw_figure <- function() {
   docking <- docking[order(docking$vina_score_kcal_mol), ]
   labels <- docking$native_ligand
   values <- docking$vina_score_kcal_mol
-  cols <- ifelse(labels == "L34", CB$grey, CB$teal)
+  cols <- ifelse(labels == "J49", CB$grey, CB$teal)
+  reference_score <- values[labels == "J49"][1]
   barplot(
     values,
     names.arg = labels,
@@ -125,13 +126,14 @@ draw_figure <- function() {
     xlab = "Vina score (kcal/mol)",
     xlim = c(min(values) * 1.12, 0)
   )
-  abline(v = -9.313, lty = 2, col = CB$red)
-  text(-9.15, 0.55, "native L34", adj = c(0, 0), cex = 0.52, col = CB$red)
+  abline(v = reference_score, lty = 2, col = CB$red)
+  text(reference_score + 0.08, 0.55, "native J49", adj = c(0, 0),
+       cex = 0.52, col = CB$red)
   text(-7.3, 0.35,
-       "Provisional: redocking RMSD 2.32 A (fail); NAD omitted",
+       "NAD included; J49 redocking RMSD 1.89 A (pass)",
        adj = c(0, 0), cex = 0.48)
   mtext("C", side = 3, adj = -0.10, line = 0.5, font = 2, cex = 0.95)
-  mtext("Exploratory MTHFD2 docking", side = 3, adj = 0, line = 0.5,
+  mtext("Cofactor-complete MTHFD2 docking", side = 3, adj = 0, line = 0.5,
         cex = 0.78)
 
   # D. Experimental validation roadmap

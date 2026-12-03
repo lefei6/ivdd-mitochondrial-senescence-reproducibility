@@ -1,0 +1,6 @@
+target,pose,native_ligand,receptor_preparation,vina_score_kcal_mol,status
+7EHJ,mode 1,J49,chain A; NAD included,-9.279,validated reference
+7EHJ,mode 1,Quercetin,chain A; NAD included,-8.902,post-validation candidate
+7EHJ,mode 1,Curcumin,chain A; NAD included,-8.778,post-validation candidate
+7EHJ,mode 1,Resveratrol,chain A; NAD included,-8.477,post-validation candidate
+7EHJ,mode 1,Metformin,chain A; NAD included,-4.501,post-validation candidate
