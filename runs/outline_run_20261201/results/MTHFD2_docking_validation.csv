@@ -1,0 +1,2 @@
+target,pose,native_ligand,heavy_atoms,template_alignment_rmsd_A,redocking_rmsd_A,pass_threshold_A,status
+5TC4,Vina mode 1,L34,34,0.8850,2.3204,2.0,FAIL

@@ -82,7 +82,7 @@
 <line x1='257.41' y1='239.09' x2='257.41' y2='197.39' style='stroke-width: 4.50; stroke: #009988;' />
 <text x='267.32' y='210.56' style='font-size: 6.74px; font-weight: bold; font-family: "Arial";' textLength='72.28px' lengthAdjust='spacingAndGlyphs'>Single-cell localization</text>
 <text x='267.32' y='222.06' style='font-size: 5.36px; font-family: "Arial";' textLength='29.09px' lengthAdjust='spacingAndGlyphs'>GSE165722</text>
-<text x='267.32' y='228.49' style='font-size: 5.36px; font-family: "Arial";' textLength='57.00px' lengthAdjust='spacingAndGlyphs'>16,443 QC-passed cells</text>
+<text x='267.32' y='228.49' style='font-size: 5.36px; font-family: "Arial";' textLength='57.00px' lengthAdjust='spacingAndGlyphs'>21,401 QC-passed cells</text>
 <rect x='365.50' y='197.39' width='94.58' height='41.70' style='stroke-width: 1.65; stroke: #BBBBBB;' />
 <line x1='365.50' y1='239.09' x2='365.50' y2='197.39' style='stroke-width: 4.50; stroke: #BBBBBB;' />
 <text x='375.41' y='210.56' style='font-size: 6.74px; font-weight: bold; font-family: "Arial";' textLength='59.19px' lengthAdjust='spacingAndGlyphs'>MR feasibility gate</text>

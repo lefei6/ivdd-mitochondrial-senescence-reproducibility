@@ -10,6 +10,10 @@ This repository contains the analysis code, aggregate result tables, citation au
 - Across 62 genes measured in both cohorts, direction concordance was 51.6%.
 - Immune-cell differences did not survive multiple-testing correction.
 - No stable SOD2 difference was detected in NP-like single cells.
+- scTenifoldKnk knockout of MTHFD2 or SOD2 produced only three FDR-significant genes per run; FN1 and CTGF were shared downstream, consistent with shared network sensitivity rather than target-specific causality.
+- NP-like/fibroblast-like-to-myeloid ligand–receptor comparisons were not significant.
+- CMap retained quercetin, resveratrol, metformin, and curcumin as exploratory compounds.
+- Docking against 5TC4 was provisional: native-ligand redocking produced a 2.32 Å heavy-atom RMSD, failing the <2 Å criterion, and NAD was omitted.
 - Formal Mendelian randomization was not performed because complete SNP-level instruments were unavailable.
 
 ## Repository contents
@@ -18,7 +22,8 @@ This repository contains the analysis code, aggregate result tables, citation au
 - `runs/outline_run_20261201/results/`: derived gene sets, differential-expression tables, model outputs, consistency analyses, immune estimates, and single-cell summaries.
 - `runs/outline_run_20261201/figures/`: final editable SVG files, 300 dpi PNG files, PDF files, manifests, and the R session record.
 - `runs/outline_run_20261201/reports/`: experiment plan and concise result report.
-- `Figure_01_study_workflow.svg` through `Figure_08_MR_feasibility.svg`: top-level copies of the editable publication figures.
+- `Figure_01_study_workflow.svg` through `Figure_09_network_docking_validation.svg`: top-level copies of the editable publication figures.
+- `paper1_experimental_validation_protocol.docx` and its PDF: prospective cell, animal, and human NP validation protocol; this is not a record of completed experiments.
 - `docs/`: data-source notes, analysis order, and citation/DOI audit.
 
 The Word manuscript, PDF manuscript, raw third-party data, downloaded software caches, and local runtime dependencies are intentionally excluded from the public repository.
@@ -56,8 +61,11 @@ python scripts/immune_permutation_tests.py
 python scripts/singlecell_targeted_analysis.py
 python scripts/singlecell_sensitivity.py
 python scripts/singlecell_grade_trends.py
+Rscript scripts/run_sctenifold_knockout.R
+Rscript scripts/generate_figure9.R
 python scripts/check_eqtlgen_availability.py
 python scripts/inspect_eqtlgen_rdat.py
+python scripts/validate_redocking_rmsd.py
 ```
 
 Regenerate figures with:
@@ -67,6 +75,12 @@ Rscript scripts/generate_figures_r.R
 ```
 
 The R script writes editable SVG, 300 dpi PNG, and vector PDF files.
+
+The scTenifoldKnk workflow requires R and the `scTenifoldKnk` package. The
+docking audit records the receptor preparation, grid, scores, and failed
+native-ligand redocking check. Short molecular dynamics is not reported
+because a cofactor-complete receptor and an independently validated ligand
+topology were not available.
 
 ## Interpretation
 

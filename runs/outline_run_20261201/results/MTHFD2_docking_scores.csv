@@ -1,0 +1,6 @@
+target,pose,native_ligand,receptor_preparation,vina_score_kcal_mol,status
+5TC4,mode 1,L34,chain A; no NAD cofactor,-9.313,provisional reference
+5TC4,mode 1,Curcumin,chain A; no NAD cofactor,-8.081,provisional
+5TC4,mode 1,Quercetin,chain A; no NAD cofactor,-7.564,provisional
+5TC4,mode 1,Resveratrol,chain A; no NAD cofactor,-7.113,provisional
+5TC4,mode 1,Metformin,chain A; no NAD cofactor,-4.249,provisional

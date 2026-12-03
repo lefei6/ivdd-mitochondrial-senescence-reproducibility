@@ -173,7 +173,7 @@ figure_1 <- function() {
     draw_box(28, 23, 21, 16, "Reproducibility tests",
              "62 common genes\n51.6% direction agreement", CB$orange)
     draw_box(52, 23, 21, 16, "Single-cell localization",
-             "GSE165722\n16,443 QC-passed cells", CB$teal)
+             "GSE165722\n21,401 QC-passed cells", CB$teal)
     draw_box(76, 23, 21, 16, "MR feasibility gate",
              "13/14 models present\nformal MR not run", CB$grey)
 

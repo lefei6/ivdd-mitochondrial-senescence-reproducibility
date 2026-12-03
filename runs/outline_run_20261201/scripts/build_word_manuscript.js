@@ -346,6 +346,11 @@ const figureAnchors = new Map([
     ["figure:7", "table:4"],
   ],
   ["### 3.8 Virtual SOD2 perturbation prioritized redox and matrix programs", ["figure:8"]],
+  [
+    "### 3.9 Network knockout and docking analyses were exploratory and not target-specific",
+    ["figure:9"],
+  ],
+  ["### 3.10 eQTLGen models were present but insufficient for formal MR", ["table:5"]],
 ]);
 
 const children = [];

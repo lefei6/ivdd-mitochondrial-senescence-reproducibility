@@ -146,6 +146,25 @@ const supplementChildren = [
   ),
   text(
     "These virtual perturbation and drug-repurposing results are exploratory and do not establish causal effects, binding, safety, or efficacy.",
+    { after: 100, size: 20 },
+  ),
+  text("Supplementary Table S5. Network perturbation, communication, and docking audit.", { bold: true, line: 300 }),
+  table(
+    [
+      ["Analysis", "Key result", "Status"],
+      ["scTenifoldKnk, MTHFD2 knockout", "3 FDR-significant genes: FN1, CTGF, MTHFD2", "Exploratory"],
+      ["scTenifoldKnk, SOD2 knockout", "3 FDR-significant genes: FN1, CTGF, SOD2", "Exploratory"],
+      ["NP-like/fibroblast-like to myeloid communication", "9 pairs; nominal P=0.128–0.376", "Negative sensitivity"],
+      ["CMap class-filtered compounds", "Quercetin, resveratrol, metformin, curcumin", "Exploratory"],
+      ["5TC4 docking, curcumin", "−8.081 kcal/mol", "Provisional"],
+      ["5TC4 docking, quercetin", "−7.564 kcal/mol", "Provisional"],
+      ["Native L34 redocking", "Heavy-atom RMSD 2.32 Å", "Failed <2 Å criterion"],
+      ["Short molecular dynamics", "No trajectory reported", "Not performed"],
+    ],
+    [3300, 4300, 1760],
+  ),
+  text(
+    "Docking scores are provisional because the receptor preparation omitted NAD and native-ligand redocking failed the prespecified RMSD criterion. The network results reflect shared sensitivity and do not establish target-specific causality.",
     { after: 180, size: 20 },
   ),
   new Paragraph({
@@ -187,7 +206,7 @@ const supplementChildren = [
     ],
   }),
   text(
-    "Supplementary Figure S2. MTHFD2 multi-cohort and exploratory mechanistic analysis. MTHFD2 was not differentially expressed in the two assessable NP cohorts; GSE56081 was unavailable because its reduced matrix did not contain MTHFD2. Single-cell, virtual perturbation, and ligand-receptor analyses were exploratory. Molecular docking and molecular dynamics were not interpreted as evidence because no experimentally validated compound-target pair was established.",
+    "Supplementary Figure S2. MTHFD2 multi-cohort and exploratory mechanistic analysis. MTHFD2 was not differentially expressed in the two assessable NP cohorts; GSE56081 was unavailable because its reduced matrix did not contain MTHFD2. Single-cell, virtual perturbation, and ligand-receptor analyses were exploratory. Docking was provisional: the 5TC4 receptor lacked NAD and native-ligand redocking failed the <2 Å RMSD criterion. No short molecular-dynamics trajectory was reported.",
     { after: 100, size: 20 },
   ),
 ];
@@ -214,7 +233,7 @@ const coverChildren = [
     { after: 160 },
   ),
   text(
-    "This study applies donor-aware nested validation, cross-cohort direction analysis, Harmony-integrated single-cell profiling, exploratory virtual SOD2 perturbation, and drug reprioritization to examine whether mitochondrial senescence genes provide a transportable molecular signature in human nucleus pulposus degeneration.",
+    "This study applies donor-aware nested validation, cross-cohort direction analysis, Harmony-integrated single-cell profiling, exploratory MTHFD2/SOD2 network perturbation, CMap reprioritization, and a provisional docking audit to examine whether mitochondrial senescence genes provide a transportable molecular signature in human nucleus pulposus degeneration.",
     { after: 160 },
   ),
   text(

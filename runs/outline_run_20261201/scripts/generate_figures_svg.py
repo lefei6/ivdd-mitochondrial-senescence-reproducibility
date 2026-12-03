@@ -181,7 +181,7 @@ def figure_1():
         (890, 280, 240, 110, "Enrichment", "GO / KEGG / Reactome\nweak and direction-mixed", MAGENTA),
         (80, 480, 260, 110, "Machine learning", "LASSO + RF + SVM-RFE\nDonor-grouped nested CV", BLUE),
         (380, 480, 260, 110, "Reproducibility tests", "62 common genes\n51.6% direction agreement", ORANGE),
-        (720, 480, 260, 110, "Single-cell localization", "GSE165722\n16,443 QC-passed cells", TEAL),
+        (720, 480, 260, 110, "Single-cell localization", "GSE165722\n21,401 QC-passed cells", TEAL),
         (1010, 480, 160, 110, "MR gate", "13/14 models\nformal MR not run", GREY),
     ]
     for x, y, w, h, title, subtitle, color in boxes:
