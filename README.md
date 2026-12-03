@@ -66,6 +66,7 @@ Rscript scripts/run_sctenifold_knockout.R
 Rscript scripts/generate_figure9.R
 powershell -ExecutionPolicy Bypass -File scripts/run_7ehj_docking.ps1
 python scripts/summarize_7ehj_scores.py
+python scripts/run_7ehj_short_md.py
 python scripts/check_eqtlgen_availability.py
 python scripts/inspect_eqtlgen_rdat.py
 python scripts/validate_redocking_rmsd.py
@@ -83,7 +84,9 @@ The scTenifoldKnk workflow requires R and the `scTenifoldKnk` package. The
 7EHJ docking audit records the NAD-complete receptor preparation, grid,
 scores, and passing native-ligand redocking check. The 5TC4 run is retained
 as a failed sensitivity analysis. Short molecular dynamics is not reported
-because an independently validated ligand topology was not available.
+because the available OpenMM build exposed only the Reference platform and a
+production benchmark did not complete within a practical runtime. The
+included MD script documents the topology-assembly and production settings.
 
 ## Interpretation
 

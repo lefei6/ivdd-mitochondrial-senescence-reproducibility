@@ -18,6 +18,8 @@ def main() -> None:
     kept_lines = []
     native_xyz = []
     native_lines = []
+    nad_lines = []
+    protein_lines = []
     for line in PDB_IN.read_text(encoding="utf-8").splitlines():
         if not (line.startswith("ATOM") or line.startswith("HETATM")):
             continue
@@ -27,6 +29,10 @@ def main() -> None:
             continue
         if line.startswith("ATOM") or residue_name == "NAD":
             kept_lines.append(line)
+            if line.startswith("ATOM"):
+                protein_lines.append(line)
+            if residue_name == "NAD":
+                nad_lines.append(line)
         elif residue_name == "J49":
             native_lines.append(line)
             native_xyz.append(
@@ -42,6 +48,14 @@ def main() -> None:
     )
     (WORK / "7EHJ_J49_native_A.pdb").write_text(
         "\n".join(native_lines + ["END", ""]),
+        encoding="utf-8",
+    )
+    (WORK / "7EHJ_NAD_A.pdb").write_text(
+        "\n".join(nad_lines + ["END", ""]),
+        encoding="utf-8",
+    )
+    (WORK / "7EHJ_chainA_protein.pdb").write_text(
+        "\n".join(protein_lines + ["TER", "END", ""]),
         encoding="utf-8",
     )
 

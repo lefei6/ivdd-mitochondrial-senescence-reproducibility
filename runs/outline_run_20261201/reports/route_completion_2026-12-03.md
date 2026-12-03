@@ -6,8 +6,10 @@
 - Single-cell network and CMap: completed as exploratory analyses.
 - Docking: pose-validation loop closed with cofactor-complete 7EHJ
   (J49 redocking RMSD 1.89 Angstrom).
-- Short MD: not closed; ligand topology and force-field preparation remain
-  unavailable.
+- Short MD: topology assembly check completed for 40,385 particles, but the
+  available OpenMM build exposed only the Reference platform and a production
+  benchmark did not complete within a practical runtime; no trajectory is
+  reported.
 - Real cell, animal, and human NP tissue validation: not closed; no
   experimental data were generated or fabricated.
 
@@ -58,8 +60,8 @@
 ## Explicitly not completed
 
 - No validated cofactor-complete receptor preparation.
-- No short explicit-solvent molecular-dynamics trajectory; ligand topology
-  parameterization remained unavailable.
+- No short explicit-solvent molecular-dynamics trajectory; the available
+  OpenMM platform was not practical for production.
 - No experimental cell, animal, or human NP tissue results.
 
 The experimental plan is provided separately as
@@ -81,6 +83,8 @@ completed laboratory evidence.
 - `results/MTHFD2_docking_7EHJ_scores.csv`
 - `results/MTHFD2_docking_validation.csv`
 - `results/MTHFD2_docking_protocol.md`
+- `results/MTHFD2_short_MD_protocol.md`
 - `scripts/prepare_7ehj_receptor.py`
 - `scripts/run_7ehj_docking.ps1`
+- `scripts/run_7ehj_short_md.py`
 

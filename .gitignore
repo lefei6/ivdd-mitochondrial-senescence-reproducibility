@@ -23,6 +23,8 @@
 /results/
 /scripts/
 **/__pycache__/
+*_short_MD.dcd
+*_short_MD.log
 *.py[cod]
 *.Rhistory
 *.RData

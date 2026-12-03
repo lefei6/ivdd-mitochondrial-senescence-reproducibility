@@ -7,6 +7,12 @@ docking pose passed native-ligand redocking, but a validated ligand topology
 was not available in this run. This file defines the minimum reproducible MD
 experiment required before a structural-stability claim is made.
 
+An OpenMM/OpenFF topology-assembly check was completed for the 7EHJ
+protein-NAD-quercetin complex with TIP3P solvent (40,385 particles). The
+installed OpenMM build exposed only the Reference platform, and a short
+production benchmark did not complete within a practical runtime. No
+trajectory or stability metric is therefore reported.
+
 ## System
 
 - Receptor: MTHFD2 7EHJ chain A with NAD.
